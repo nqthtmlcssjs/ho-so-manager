@@ -1,0 +1,652 @@
+/* ================== DESIGN TOKENS ================== */
+:root {
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --danger: #ef4444;
+  --danger-hover: #dc2626;
+  --warning: #f59e0b;
+  --success: #16a34a;
+  --bg: #f5f6fa;
+  --card-bg: #fff;
+  --text: #333;
+  --muted: #555;
+  --radius: 12px;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --transition: 0.2s ease;
+  --border: #d1d5db;
+}
+
+/* ================== BASE ================== */
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  color: var(--text);
+}
+
+/* ================== NAVBAR ================== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card-bg);
+  padding: 12px 20px;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.logo { font-weight: 700; font-size: 18px; color: var(--primary); text-decoration: none; }
+.nav-links a { margin: 0 10px; color: var(--muted); text-decoration: none; transition: color var(--transition); }
+.nav-links a:hover { color: var(--primary); }
+.nav-links a.active { font-weight: 600; color: var(--primary); }
+.nav-user { display: flex; align-items: center; gap: 10px; }
+.username { background: #e2e8f0; padding: 4px 10px; border-radius: 20px; font-weight: 500; }
+.logout-btn { background: var(--danger); color: #fff; padding: 6px 10px; border-radius: 6px; text-decoration: none; transition: background var(--transition); }
+.logout-btn:hover { background: var(--danger-hover); }
+
+/* ================== LAYOUT ================== */
+.main-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr 260px;
+  gap: 20px;
+  flex: 1;
+  padding: 10px 20px;
+}
+.left-panel { display: flex; flex-direction: column; gap: 24px; }
+
+/* ================== CARD CHUNG ================== */
+.filter-card {
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+}
+.filter-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ================== THU NHỎ TIÊU ĐỀ ================== */
+.title-card { padding: 12px 16px; }
+.title-card h2 { font-size: 16px; margin: 0; }
+
+/* ================== BỘ LỌC (CƠ BẢN) ================== */
+.filter-form { display: flex; flex-direction: column; gap: 10px; }
+.filter-form input,
+.filter-form select {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #f9fafb;
+  font-size: 14px;
+  transition: border var(--transition), box-shadow var(--transition);
+  width: 100%;
+  box-sizing: border-box;
+}
+.filter-form input:focus, .filter-form select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.2);
+}
+.filter-form .btn-primary {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+  width: 100%;
+  box-sizing: border-box;
+}
+.filter-form .btn-primary:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+}
+.filter-form .btn-secondary {
+  text-align: center;
+  background: #f3f4f6;
+  border-radius: 8px;
+  padding: 10px;
+  font-weight: 600;
+  color: #374151;
+  text-decoration: none;
+  transition: background var(--transition);
+  width: 100%;
+  box-sizing: border-box;
+}
+.filter-form .btn-secondary:hover { background: #e5e7eb; }
+
+/* ================== IMPORT/EXPORT ================== */
+.import-export {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.import-export h3 {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-transform: uppercase;
+}
+
+/* Input file custom */
+.import-export input[type="file"] { display: none; }
+.import-export .file-label {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #f9fafb;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  text-align: left;
+  cursor: pointer;
+  transition: border var(--transition), box-shadow var(--transition);
+}
+.import-export .file-label:hover {
+  border-color: var(--primary);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+}
+.import-export .file-name {
+  font-size: 13px;
+  color: #555;
+  margin-top: 4px;
+  font-style: italic;
+}
+
+/* Nút Upload/Export */
+.import-export button {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  text-align: center;
+  transition: background var(--transition), transform var(--transition);
+}
+.import-export .btn-upload {
+  background: var(--primary);
+  color: #fff;
+}
+.import-export .btn-upload:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+}
+.import-export .btn-export {
+  background: var(--success);
+  color: #fff;
+}
+.import-export .btn-export:hover {
+  background: #15803d;
+  transform: translateY(-2px);
+}
+
+/* ================== BẢNG ================== */
+.center-panel {
+  display: flex;
+  flex-direction: column;
+  background: var(--card-bg);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 10px;
+}
+.scroll-table {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: auto;
+  max-height: calc(100vh - 150px);
+}
+.scroll-table table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--primary);
+  color: #fff;
+}
+table { min-width: 1100px; border-collapse: collapse; }
+th, td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #eee;
+  text-align: center;
+  vertical-align: middle;
+}
+tbody tr:hover { background: #f1f5f9; }
+.link-ma-ho-so {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 3px 6px;
+  border-radius: 6px;
+  display: inline-block;
+  transition: color .2s, background .2s, box-shadow .2s;
+}
+.link-ma-ho-so:visited { color: var(--primary); }
+.link-ma-ho-so:hover {
+  color: #fff; background: var(--primary);
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+  transform: translateY(-1px);
+}
+
+/* ================== BÁO CÁO ================== */
+.stats { display: flex; flex-direction: column; gap: 15px; }
+.card {
+  background: var(--card-bg);
+  padding: 15px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  font-weight: 600;
+}
+.card.total { border-left: 5px solid var(--primary); }
+.card.pending { border-left: 5px solid var(--warning); }
+.card.done { border-left: 5px solid var(--success); }
+
+/* ================== PHÂN TRANG ================== */
+.pagination {
+  position: fixed;
+  left: 50%; transform: translateX(-50%);
+  bottom: 8px;
+  display: flex; gap: 6px;
+  padding: 4px 8px;
+  background: rgba(255,255,255,0.95);
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+}
+.page {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 34px; padding: 6px 10px;
+  background: #fff; border: 1px solid #e5e7eb; border-radius: 999px;
+  font-size: 13px; font-weight: 600; color: #374151; text-decoration: none;
+  transition: background .2s, transform .15s, box-shadow .2s;
+}
+.page:hover { background: #f3f4f6; transform: translateY(-1px) scale(1.04); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+.page.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 3px 8px rgba(37,99,235,0.3); pointer-events: none; }
+.page.first, .page.last { background: #f9fafb; font-weight: 700; }
+.page.first:hover, .page.last:hover { background: #e5e7eb; transform: translateY(-1px) scale(1.05); }
+.page.prev, .page.next { background: #f9fafb; }
+.page.prev:hover, .page.next:hover { background: #eef2ff; transform: translateY(-1px) scale(1.05); box-shadow: 0 2px 6px rgba(37,99,235,0.15); }
+
+/* ================== CĂN TRÁI CỘT ================== */
+.scroll-table table td:nth-child(2),
+.scroll-table table td:nth-child(3),
+.scroll-table table td:nth-child(4),
+.scroll-table table td:nth-child(5),
+.scroll-table table td:nth-child(6) {
+  text-align: left;
+  padding-left: 12px;
+}
+
+/* ================== RESPONSIVE ================== */
+@media (max-width: 900px) {
+  .main-layout { grid-template-columns: 1fr; }
+  .pagination { bottom: 4px; }
+  table { min-width: 800px; }
+}
+
+/* ===================================================== */
+/* ======== FILTER — LAYOUT 5 HÀNG GỌN GÀNG (YÊU CẦU) === */
+/* ===================================================== */
+
+.left-panel .filter-card.filter-block { padding: 16px 14px 14px; }
+.left-panel .filter-form {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 10px 12px; /* dọc x ngang */
+  align-items: center;
+}
+
+/* Ẩn label dài, dùng placeholder cho gọn */
+.left-panel .filter-form label[for="from_date"],
+.left-panel .filter-form label[for="to_date"],
+.left-panel .filter-form label:has(+ input[name="q_note"]),
+.left-panel .filter-form hr { display: none; }
+
+/* Đồng nhất chiều cao control */
+.left-panel .filter-form input[type="text"],
+.left-panel .filter-form input[type="date"],
+.left-panel .filter-form select {
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 14px;
+}
+
+/* H1: Mã hồ sơ (full) */
+.left-panel .filter-form input[name="ma_ho_so"] { grid-column: 1 / span 12; }
+
+/* H2: Đơn vị xử lý (full) */
+.left-panel .filter-form input[name="don_vi_xu_ly"] { grid-column: 1 / span 12; }
+
+/* H3: Hình thức + Checkbox có ghi chú */
+.left-panel .filter-form select[name="hinh_thuc"] { grid-column: 1 / span 7; }
+.left-panel .filter-form label:has(> input[type="checkbox"]) {
+  grid-column: 8 / span 5;
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: #475569; white-space: nowrap; margin: 0;
+}
+
+/* H4: Từ ngày + Đến ngày */
+.left-panel .filter-form input[name="from_date"] { grid-column: 1 / span 6; }
+.left-panel .filter-form input[name="to_date"]   { grid-column: 7 / span 6; }
+
+/* H5: Nút Lọc + Reset (nhỏ, cùng dòng) */
+.left-panel .filter-form .btn-primary,
+.left-panel .filter-form .btn-secondary {
+  height: 34px; font-size: 13px; border-radius: 8px; font-weight: 600;
+}
+.left-panel .filter-form .btn-primary { grid-column: 1 / span 6; }
+.left-panel .filter-form .btn-secondary {
+  grid-column: 7 / span 6;
+  border: 1px solid var(--border); background: #fff; color: #374151;
+}
+
+/* Icon lịch nhẹ nhàng cho input date */
+.left-panel .filter-form input[type="date"]{
+  background-color:#fff;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%239aa3af'><path d='M11 2h1a2 2 0 012 2v1H2V4a2 2 0 012-2h1V1h2v1h2V1h2v1zM2 7h12v5a2 2 0 01-2 2H4a2 2 0 01-2-2V7zm3 2h2v2H5V9zm4 0h2v2H9V9z'/></svg>");
+  background-repeat:no-repeat; background-position: calc(100% - 10px) 50%;
+  padding-right:32px;
+}
+
+/* Mobile: về 1 cột */
+@media (max-width: 1100px){
+  .left-panel .filter-form { grid-template-columns: 1fr; }
+  .left-panel .filter-form > * { grid-column: 1 / -1 !important; }
+}
+
+/* Sửa selector hover gạch ngang đúng class */
+.link-ma-ho-so { color: var(--primary); text-decoration: none; }
+.link-ma-ho-so:hover { text-decoration: underline; }
+/* Ẩn hoàn toàn "Nội dung ghi chú" + nhãn kề trước + gạch hr */
+.left-panel .filter-form input[name="q_note"],
+.left-panel .filter-form label:has(+ input[name="q_note"]),
+.left-panel .filter-form hr {
+  display: none !important;
+}
+
+/* Cập nhật lại hàng Hình thức + Checkbox (không để trống do q_note) */
+.left-panel .filter-form select[name="hinh_thuc"] { grid-column: 1 / span 6 !important; }
+.left-panel .filter-form label:has(> input[type="checkbox"]) { grid-column: 7 / span 6 !important; }
+
+/* Từ ngày + Đến ngày vẫn 1 dòng */
+.left-panel .filter-form input[name="from_date"] { grid-column: 1 / span 6 !important; }
+.left-panel .filter-form input[name="to_date"]   { grid-column: 7 / span 6 !important; }
+
+/* Nút Lọc + Reset 1 dòng, nhỏ gọn */
+.left-panel .filter-form .btn-primary  { grid-column: 1 / span 6 !important; height:34px; }
+.left-panel .filter-form .btn-secondary{ grid-column: 7 / span 6 !important; height:34px; }
+/* =============================================== */
+/* ========== BỘ LỌC GỌN GÀNG, ĐẸP, KHÔNG LỆCH === */
+/* =============================================== */
+
+.left-panel .filter-card.filter-block {
+  padding: 16px 14px 14px;
+}
+
+.left-panel .filter-form {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 10px 12px;
+  align-items: center;
+}
+
+/* Giữ nguyên chiều cao và style */
+.left-panel .filter-form input[type="text"],
+.left-panel .filter-form input[type="date"],
+.left-panel .filter-form select {
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+/* ===== HÀNG 1: Mã hồ sơ (full) ===== */
+.left-panel .filter-form input[name="ma_ho_so"] {
+  grid-column: 1 / span 12;
+}
+
+/* ===== HÀNG 2: Đơn vị xử lý (full) ===== */
+.left-panel .filter-form input[name="don_vi_xu_ly"] {
+  grid-column: 1 / span 12;
+}
+
+/* ===== HÀNG 3: Hình thức + Checkbox ===== */
+.left-panel .filter-form select[name="hinh_thuc"] {
+  grid-column: 1 / span 6 !important;
+}
+.left-panel .filter-form label:has(> input[type="checkbox"]) {
+  grid-column: 7 / span 6 !important;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  color: #475569;
+  white-space: nowrap;
+  border: none;
+  background: transparent;
+  height: 38px;
+  padding: 0;
+}
+.left-panel .filter-form label:has(> input[type="checkbox"]) input[type="checkbox"] {
+  transform: scale(1.1);
+}
+
+/* ===== HÀNG 4: Từ ngày + Đến ngày ===== */
+.left-panel .filter-form input[name="from_date"] {
+  grid-column: 1 / span 6;
+}
+.left-panel .filter-form input[name="to_date"] {
+  grid-column: 7 / span 6;
+}
+
+/* ===== HÀNG 5: Nút Lọc + Reset ===== */
+.left-panel .filter-form .btn-primary {
+  grid-column: 1 / span 6;
+  height: 34px;
+  font-size: 13px;
+}
+.left-panel .filter-form .btn-secondary {
+  grid-column: 7 / span 6;
+  height: 34px;
+  font-size: 13px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: #374151;
+  transition: background var(--transition);
+}
+.left-panel .filter-form .btn-secondary:hover {
+  background: #f3f4f6;
+}
+
+/* ===== ẨN HOÀN TOÀN "Nội dung ghi chú" (nếu còn) ===== */
+.left-panel .filter-form input[name="q_note"],
+.left-panel .filter-form label:has(+ input[name="q_note"]),
+.left-panel .filter-form hr {
+  display: none !important;
+}
+
+
+/* ===== Responsive ===== */
+@media (max-width: 1100px) {
+  .left-panel .filter-form {
+    grid-template-columns: 1fr;
+  }
+  .left-panel .filter-form > * {
+    grid-column: 1 / -1 !important;
+    width: 100%;
+  }
+}
+/* ==== CĂN SÁT TRÁI & KHÍT Ô CHECKBOX ==== */
+.left-panel .filter-form label:has(> input[name="has_note"]) {
+  grid-column: 1 / -1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 6px !important;
+
+  height: 38px !important;
+  padding-left: 6px !important;   /* khít sát trái */
+  margin: 0 !important;
+
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  background: #fff !important;
+
+  font-size: 14px !important;
+  color: #374151 !important;
+  box-sizing: border-box;
+  box-shadow: none !important;
+}
+
+/* checkbox vừa khít dòng, không lệch giữa */
+.left-panel .filter-form label:has(> input[name="has_note"]) input[type="checkbox"] {
+  margin: 0 !important;
+  transform: scale(1.05);
+  accent-color: var(--primary);
+  vertical-align: middle;
+  position: relative;
+  top: 0;
+  cursor: pointer;
+}
+
+/* chữ ngay cạnh checkbox, không trôi */
+.left-panel .filter-form label:has(> input[name="has_note"]) span {
+  line-height: 1;
+  white-space: nowrap;
+  margin-top: 1px;
+}
+
+/* tắt ring focus */
+.left-panel .filter-form input[type="checkbox"]:focus,
+.left-panel .filter-form input[type="checkbox"]:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+/* ==== CHECKBOX KHÍT CHỮ & CĂN TRÁI ĐẸP ==== */
+.left-panel .filter-form label:has(> input[name="has_note"]) {
+  grid-column: 1 / -1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 4px !important;              /* thu nhỏ khoảng cách chữ và ô */
+  padding: 0 8px !important;        /* sát trái hơn */
+  height: 38px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  background: #fff !important;
+  color: #374151 !important;
+  font-size: 14px !important;
+  box-shadow: none !important;
+  box-sizing: border-box;
+}
+
+/* Checkbox nhỏ vừa, không viền xanh */
+.left-panel .filter-form label:has(> input[name="has_note"]) input[type="checkbox"] {
+  margin: 0 !important;
+  transform: scale(1.1);
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+/* chữ khít với ô, căn trái tuyệt đối */
+.left-panel .filter-form label:has(> input[name="has_note"]) span {
+  margin: 0 !important;
+  padding: 0 !important;
+  white-space: nowrap !important;
+  line-height: 1 !important;
+  position: relative;
+  top: -1px; /* tinh chỉnh cực nhỏ cho cân hàng */
+}
+
+/* loại bỏ viền xanh focus */
+.left-panel .filter-form input[type="checkbox"]:focus,
+.left-panel .filter-form input[type="checkbox"]:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Checkbox has_note — đúng 13x13, không padding, không margin, không border thừa */
+.left-panel .filter-form input[name="has_note"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #9ca3af;
+  border-radius: 3px;
+  background: #fff;
+  display: inline-block;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+/* Khi được tick */
+.left-panel .filter-form input[name="has_note"]:checked {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.left-panel .filter-form input[name="has_note"]:checked::after {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 7px;
+  left: 3px;
+  top: 1px;
+  border-right: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(45deg);
+}
+
+/* Tắt viền focus */
+.left-panel .filter-form input[name="has_note"]:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Giữ label gọn sát chữ, không padding thừa */
+.left-panel .filter-form label:has(> input[name="has_note"]) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  height: auto;
+  color: #374151;
+  font-size: 14px;
+}

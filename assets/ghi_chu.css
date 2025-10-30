@@ -1,0 +1,200 @@
+/* ====== Ghi chú theme trắng sáng + giấy note vàng ====== */
+:root {
+  --bg: #f9fafb;             /* nền tổng thể trắng nhẹ */
+  --panel: #ffffff;          /* khung trắng */
+  --border: #e5e7eb;         /* viền xám nhạt */
+  --ink: #1f2937;            /* chữ chính */
+  --muted: #6b7280;          /* chữ phụ */
+  --accent: #2563eb;         /* xanh lam */
+  --accent-light: #93c5fd;
+  --success: #22c55e;
+  --error: #ef4444;
+  --note: #fff8b5;           /* giấy note vàng nhạt */
+  --note-edge: #f4e78b;
+  --radius: 10px;
+  --shadow: 0 4px 10px rgba(0,0,0,.05);
+  --shadow-note: 0 3px 8px rgba(0,0,0,.12);
+  --ring: rgba(37,99,235,0.25);
+}
+
+/* ====== Global ====== */
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--bg);
+  font-family: "Segoe UI", Roboto, system-ui, sans-serif;
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+/* ====== Layout ====== */
+.ghi-chu-layout {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 22px;
+}
+@media (max-width: 900px) {
+  .ghi-chu-layout { grid-template-columns: 1fr; }
+}
+
+/* ====== Panels ====== */
+aside, section {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+aside h3, .notes-panel h3 {
+  margin: 0;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, #f9fafb, #f3f4f6);
+  color: var(--accent);
+  font-weight: 600;
+}
+.update-form, .note-form, .notes-list, .note-edit-form {
+  padding: 16px 18px;
+}
+
+/* ====== Inputs ====== */
+textarea, input[type=text] {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-family: inherit;
+  color: var(--ink);
+  background: #fff;
+  transition: box-shadow .15s ease, border-color .15s ease;
+}
+textarea:focus, input:focus {
+  border-color: var(--accent-light);
+  box-shadow: 0 0 0 3px var(--ring);
+  outline: none;
+}
+
+/* ====== Labels ====== */
+label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin: 10px 0 5px;
+}
+
+/* ====== Buttons ====== */
+.btn-save {
+  background: var(--accent);
+  border: none;
+  color: white;
+  font-weight: 600;
+  border-radius: 20px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: background .15s, transform .05s;
+}
+.btn-save:hover { background: #1e40af; transform: translateY(-1px); }
+.btn-save:active { transform: translateY(0); }
+
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--accent);
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 14px;
+}
+.btn-link.danger { color: var(--error); }
+
+/* ====== Notes ====== */
+.note-card {
+  background: var(--note);
+  border: 1px solid var(--note-edge);
+  border-radius: 8px 8px 30px 8px;
+  box-shadow: var(--shadow-note);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  position: relative;
+  transition: transform .12s ease, box-shadow .2s;
+}
+.note-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0,0,0,.18);
+}
+.note-card::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 18%;
+  width: 64%;
+  height: 6px;
+  background: linear-gradient(180deg, #fffad4, #f1e88b);
+  border-radius: 6px 6px 0 0;
+}
+.note-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.note-body {
+  white-space: pre-wrap;
+  color: #2f2f2f;
+}
+.note-actions {
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+/* ====== Back button ====== */
+.back-btn {
+  display: inline-block;
+  margin: 24px 20px;
+  text-decoration: none;
+  color: var(--accent);
+  border: 1px solid var(--accent-light);
+  border-radius: 20px;
+  padding: 8px 12px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+.back-btn:hover {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+/* ====== Toast ====== */
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--accent);
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.08);
+  padding: 12px 16px;
+  color: var(--ink);
+  min-width: 260px;
+  max-width: 400px;
+  z-index: 9999;
+  animation: slideIn .25s ease forwards;
+}
+.toast.success { border-left-color: var(--success); }
+.toast.error { border-left-color: var(--error); }
+.toast .title {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.toast .desc {
+  font-size: 13px;
+  color: var(--muted);
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

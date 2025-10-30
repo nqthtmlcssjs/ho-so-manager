@@ -1,0 +1,14 @@
+# Bật rewrite
+RewriteEngine On
+
+# Chặn truy cập trực tiếp vào /inc
+RewriteRule ^inc/ - [F]
+
+# Chặn file ẩn (.git, .env, …)
+<FilesMatch "^(\.|_).*">
+  Require all denied
+</FilesMatch>
+
+# Ép PHP nạp guard trước mọi file PHP (Windows path!)
+# Nếu bạn đặt XAMPP ở nơi khác, HÃY SỬA ĐƯỜNG DẪN DƯỚI:
+php_value auto_prepend_file "C:/xampp/htdocs/ho-so-manager/inc/guard.php"
